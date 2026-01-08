@@ -2,9 +2,21 @@ import logging
 import sys
 from logging.handlers import RotatingFileHandler
 from app.core.config import settings
+import os
 
 
 def setup_logging():
+    log_dir = "/app/logs"
+    
+    # Klasör yoksa oluştur (exist_ok=True hata vermesini engeller)
+    if not os.path.exists(log_dir):
+        os.makedirs(log_dir, exist_ok=True)
+
+    file_handler = RotatingFileHandler(
+        filename=os.path.join(log_dir, "app.log"),
+        maxBytes=10*1024*1024, # 10MB
+        backupCount=5
+    )
     """Logging yapılandırmasını kurar."""
     # Log formatı
     log_format = "%(asctime)s - %(name)s - %(levelname)s - %(message)s"

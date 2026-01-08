@@ -6,7 +6,7 @@ WORKDIR /app
 COPY frontend/package*.json ./
 
 # Bağımlılıkları yükle
-RUN npm ci
+RUN npm ci --legacy-peer-deps
 
 # Uygulama kodunu kopyala
 COPY frontend/ .
